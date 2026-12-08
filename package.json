@@ -1,0 +1,9 @@
+{
+  "name": "magi2-shot-planner",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx --yes serve ."
+  },
+  "homepage": "https://magi2ai.one",
+  "license": "MIT"
+}

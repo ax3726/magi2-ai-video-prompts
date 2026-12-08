@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGI-2 Aspect Ratio &amp; Credit Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; color: #0f172a; }
+    .panel { border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; margin: 20px 0; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    select, input[type=range] { width: 100%; }
+    .preview { margin: 16px auto; background: #1e293b; color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>MAGI-2 Aspect Ratio &amp; Credit Planner</h1>
+  <p>Plan 1080p 25fps AI video clips with synchronized dialogue and foley for <a href="https://magi2ai.one" target="_blank" rel="noopener">magi2ai.one</a>.</p>
+  <div class="panel">
+    <label for="ratio">Aspect Ratio</label>
+    <select id="ratio">
+      <option value="16:9">16:9 (Widescreen Cinema)</option>
+      <option value="9:16">9:16 (Vertical Reels/Shorts)</option>
+      <option value="1:1">1:1 (Square)</option>
+      <option value="4:3">4:3 (Classic)</option>
+      <option value="3:4">3:4 (Portrait)</option>
+      <option value="21:9">21:9 (Anamorphic)</option>
+    </select>
+    <label for="sec">Clip Duration: <span id="secVal">5</span>s (<span id="credVal">40</span> credits @ 8/s)</label>
+    <input id="sec" type="range" min="5" max="30" step="5" value="5" />
+    <div id="box" class="preview" style="width:240px;height:135px;">16:9 · 1080p</div>
+  </div>
+  <script>
+    const ratioEl = document.getElementById('ratio');
+    const secEl = document.getElementById('sec');
+    const box = document.getElementById('box');
+    function update() {
+      const [w, h] = ratioEl.value.split(':').map(Number);
+      const scale = 200 / Math.max(w, h);
+      box.style.width = Math.round(w * scale) + 'px';
+      box.style.height = Math.round(h * scale) + 'px';
+      box.textContent = ratioEl.value + ' · 1080p 25fps';
+      document.getElementById('secVal').textContent = secEl.value;
+      document.getElementById('credVal').textContent = Number(secEl.value) * 8;
+    }
+    ratioEl.addEventListener('change', update);
+    secEl.addEventListener('input', update);
+  </script>
+</body>
+</html>
