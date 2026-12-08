@@ -1,0 +1,7 @@
+shot_type,duration_sec,aspect_ratio,multi_ref_count,first_last_frame,seed_locked,credits_required,prompt_template
+Cinematic Dialogue,10,16:9,2,false,true,80,"Medium close-up of a speaker in warm studio lighting, synchronized natural dialogue with subtle room tone and crisp lip-sync, 25fps cinematic motion"
+Product Showcase,5,9:16,3,true,true,40,"Vertical social reel of a matte-black gadget rotating on slate stone, smooth first-to-last frame transition, ambient foley clicks"
+Action Tracking,15,21:9,4,false,true,120,"Anamorphic tracking shot following a runner across rain-slicked neon pavement, synchronized footsteps and distant city ambiance"
+Character Consistency,20,16:9,10,true,true,160,"Multi-scene narrative maintaining identity across 10 reference stills, steady camera dolly, balanced natural audio"
+Long-Form Scene,30,4:3,5,true,false,240,"30-second continuous vintage documentary shot with atmospheric wind and environmental foley"
+Square Social Loop,5,1:1,1,true,true,40,"Seamless 1:1 loop of coffee steam rising at dawn, matched first and last frame, gentle cafe background audio"
